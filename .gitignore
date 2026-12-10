@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+*.pyo
+# 项目包随项目走，不进技能仓库（见 MOUNTING.md）
+projects/
