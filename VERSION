@@ -1,0 +1,86 @@
+om-draft-writer  v2.0
+build-date: 2026-12-09
+source: 补建版本台账（技能本体此前无 VERSION；git 历史见 F:\skills\om-draft-writer）。
+
+版本号说明：v2.0 = 默认交付载体由 .docx 改为 pptx 制作指示稿
+（提交 5d7f937，7 文件 598 行新增）。载体路由、pptx 指示稿规范、
+pptx 排版引擎与三个配套脚本均已入库。
+
+定位：为机动车辆（摩托车/ATV/UTV/SSV 等）用户手册撰写或续写小节初稿。
+      默认交付 pptx「制作指示稿」，用户明确要求 Word 时才出 .docx 原生稿。
+
+正本：F:\skills\om-draft-writer（git 仓库）
+挂载：三处同源（已实测 md5 与 inode 一致），见 MOUNTING.md
+      .workbuddypro\skills\ / .proma\default-skills\ / .workbuddy\skills\（经 magpie 库中转）
+
+工作流（7 步）:
+  0 定位并加载项目包（om-project/ 三件套）
+  1 定编号与定位（读《目录大纲》xlsx）
+  2 提取竞品章节
+  3 核查本车配置
+  4 选图制图
+  5 撰写正文（载体路由：pptx 指示稿 / docx）
+  6 生成与验收（officecli 降级阶梯 + 视觉检查）
+  7 交付（≤300 字、≤8 行）
+
+与另四个技能的边界:
+  撰写/续写/改写某小节、配图、出 pptx 指示稿    → 本技能
+  盘点/核对/查冲突/出基础信息报告/初始化项目包  → om-source-audit
+  规划整册目录、定每节处置、列阻断项、排批次    → om-plan-writer
+  PDF 索引黄色高亮                              → om-index-marker
+  校对/审校/终审既有稿件                        → manual-review-checker
+
+上游依赖：om-plan-writer 产出的 xlsx 目录大纲（本技能第 1 步读它定编号）；
+          目录大纲缺失时本技能第 1 步无法执行，须先走 om-plan-writer 或由用户提供。
+
+脚本（8 个）:
+  check_env.py / extract_pdf_pages.py / extract_pptx_media.py / jfif_to_png.py
+  make_figure_grid.py / make_figure_index.py / render_pptx_preview.py / convert_docx_pdf.ps1
+
+模板资产（3 个，作为代码蓝本复制后填内容）:
+  assets/pptx_flow_template.py / docx_style_template.py / figure_label_template.py
+
+参考（3 个）:
+  references/pptx-indicator-draft.md / writing-style.md / terminology-method.md
+
+模板与项目包:
+  templates/project-pack/  三件套空白模板
+  （项目包不随技能仓库分发：各项目工作区 om-project/ 自行管理，见 MOUNTING.md）
+
+验收判据（2026-12-09 实测）:
+1. 全部 8 个 .py 脚本语法校验通过（py_compile）；convert_docx_pdf.ps1 未纳入语法校验
+2. extract_pptx_media.py / make_figure_index.py / render_pptx_preview.py 冒烟测试通过
+   （render_pptx_preview.py 不用 argparse，用法见 references/pptx-indicator-draft.md 第 59 行）
+3. 技能目录文件齐全：23 个（不含 .git 与 __pycache__）
+4. 技能本体不含客户/车型数据；项目事实一律来自项目包
+5. MOUNTING.md 已记录两个 WorkBuddy 技能目录并存与三处同源实测结论
+6. 工作区干净（git status 无输出）；.gitignore 已排除 __pycache__/ *.pyc *.pyo
+
+
+已知限制:
+- 依赖 pymupdf / openpyxl / Pillow / python-docx；officecli 不可用时走降级阶梯
+- docx 验收优先 officecli；convert_docx_pdf.ps1 需本机 Word
+- 沙箱内 pip 直连 PyPI 会挂起、清华镜像对本机返回 403，
+  须用阿里云镜像 + 绕代理命令（见 om-source-audit SKILL.md）
+
+sha256 前 16 位（校验除 VERSION 外的全部 git 跟踪文件）:
+  .gitignore                               d7da99677d050d79
+  MOUNTING.md                              bdbfdbe6d9c92a4f
+  SKILL.md                                 234dee627521cafd
+  assets/docx_style_template.py            8d534c49edf259ea
+  assets/figure_label_template.py          6e3ec84324167a42
+  assets/pptx_flow_template.py             85a8a205e00fa526
+  references/pptx-indicator-draft.md       316791482d671778
+  references/terminology-method.md         0df04a16da614f0c
+  references/writing-style.md              2edc9d03deaabe42
+  scripts/check_env.py                     8d28436548d65aa2
+  scripts/convert_docx_pdf.ps1             402099eba250d71b
+  scripts/extract_pdf_pages.py             9f389eaeaa1a7275
+  scripts/extract_pptx_media.py            2d23d7291e15f05f
+  scripts/jfif_to_png.py                   630163087e2e1cbe
+  scripts/make_figure_grid.py              e5e86ad1998a7706
+  scripts/make_figure_index.py             e0f93e275e91390d
+  scripts/render_pptx_preview.py           9e7d199afe60e70c
+  templates/project-pack/sources-map.md    b9e2536a50befa02
+  templates/project-pack/style-params.md   e90cf045edcb736a
+  templates/project-pack/terminology.md    6fec81fb0a23dcea
