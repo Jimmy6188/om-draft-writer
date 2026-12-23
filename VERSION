@@ -1,8 +1,11 @@
-om-draft-writer  v2.0
-build-date: 2026-12-09
+om-draft-writer  v2.1
+build-date: 2026-12-17
 source: 补建版本台账（技能本体此前无 VERSION；git 历史见 F:\skills\om-draft-writer）。
 
-版本号说明：v2.0 = 默认交付载体由 .docx 改为 pptx 制作指示稿
+版本号说明：v2.1（2026-12-17 用户指令）= 小节内步骤编号独立起编：
+每个小节（H2）内从 1 开始，不接上一小节续号；跨小节连续的只有图号。
+已同步 SKILL.md 第 5 步、references/writing-style.md、references/pptx-indicator-draft.md。
+v2.0 = 默认交付载体由 .docx 改为 pptx 制作指示稿
 （提交 5d7f937，7 文件 598 行新增）。载体路由、pptx 指示稿规范、
 pptx 排版引擎与三个配套脚本均已入库。
 
@@ -66,13 +69,13 @@ pptx 排版引擎与三个配套脚本均已入库。
 sha256 前 16 位（校验除 VERSION 外的全部 git 跟踪文件）:
   .gitignore                               d7da99677d050d79
   MOUNTING.md                              bdbfdbe6d9c92a4f
-  SKILL.md                                 234dee627521cafd
+  SKILL.md                                 2ad2e1dec4898e46
   assets/docx_style_template.py            8d534c49edf259ea
   assets/figure_label_template.py          6e3ec84324167a42
   assets/pptx_flow_template.py             85a8a205e00fa526
-  references/pptx-indicator-draft.md       316791482d671778
+  references/pptx-indicator-draft.md       f8d651bd8cee006b
   references/terminology-method.md         0df04a16da614f0c
-  references/writing-style.md              2edc9d03deaabe42
+  references/writing-style.md              a5f8be0128560ac9
   scripts/check_env.py                     8d28436548d65aa2
   scripts/convert_docx_pdf.ps1             402099eba250d71b
   scripts/extract_pdf_pages.py             9f389eaeaa1a7275

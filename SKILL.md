@@ -29,7 +29,7 @@ pptx 指示稿是给 DTP 的中间稿：文字即最终中文定稿来源，图�
 - Windows；Python 需 `pymupdf`、`openpyxl`、`Pillow`、`python-docx`（首次使用先跑 `scripts/check_env.py` 自检）。
 - docx 验收优先用 officecli（独立 CLI，`officecli validate` / `officecli view <file> issues`）；officecli 不可用时按第 7 步降级阶梯执行。视觉检查：`scripts/convert_docx_pdf.ps1` 转 PDF 后逐页 Read 页面图。
 - 开工前必读所选项目包的 `sources-map.md`（定位资料）与 `terminology.md`（术语硬约束）；结构与警告规范见 `references/writing-style.md`。
-- 强事实约束（通用原则）：忠实于大纲、配置表、工艺文件与竞品原文，禁止编造；证据不足处以"以实车为准/待确认"标注，并在文末汇总待确认事项表。竞品数值（负载、容量等）不得套用为本车参数。
+- 强事实约束（通用原则）：忠实于大纲、配置表、工艺文件与竞品原文，禁止编造；证据不足的参数在正文用 `XXX` 占位写成可读句（正文不写「待确认」字样），并在文末汇总待确认事项表。竞品数值（负载、容量等）不得套用为本车参数。
 
 ## 工作流
 
@@ -71,6 +71,7 @@ pptx 指示稿是给 DTP 的中间稿：文字即最终中文定稿来源，图�
 - 复制 `assets/docx_style_template.py` 为 build 脚本：改 WORK/FIG/OUTPATH 与正文；样式参数（字体、字号、警告色、缩进）以项目包 style-params.md 为准，无覆盖项用模板默认值。
 - **载体为 pptx 指示稿时**：不用 docx 模板，改复制 `assets/pptx_flow_template.py`，只改 `FIGDIR`/`OUT`/`STREAM` 三处；内容按"一步一列"组织（每步一句 + 该步截图），警示块用 `W([("warn_t","注意"),("warn_i","…")])`，章节号写 `XXX`，正文不写"（图N）"。配图先复制到 `<章节名>_配图/` 并跑 `scripts/make_figure_index.py` 生成清单。
 - 结构：H1 小节 → 引言段 → H2 分节（位置总览 → 各部件独立小节 → 使用注意事项）→ 文末"待确认事项"表。
+- **步骤编号每个小节从 1 起**：小节（H2）内的 step_item 编号独立起编，不接上一小节续号（如 7.3.2 从 1. 开始，不接 7.3.1 的 7.、8.）；跨小节连续的只有图号。生成后须核一遍每小节首步是否为 1。
 - 正文、警告块、图注格式见 `references/writing-style.md`；术语严格按项目包 terminology.md。
 
 ### 6 生成与验收
